@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<title>Merry Christmas, Love Bonsu ❤️</title>
+<style>
+:root{--green:#123b2c;--deep:#081b15;--gold:#f4d58a;--cream:#fff8e9;--red:#a92e3b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% 0,#28533d 0,#10291f 48%,#081710 100%);min-height:100vh}
+header{text-align:center;padding:42px 18px 24px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(2.2rem,7vw,4.8rem);line-height:1.02;margin:14px 0;color:#fff4d9;text-shadow:0 4px 25px #0008}
+header p{max-width:620px;margin:12px auto;color:#e9dfc8;font-size:1.1rem;line-height:1.6}
+main{max-width:980px;margin:auto;padding:0 16px 60px}.panel{background:#ffffff0c;border:1px solid #f4d58a55;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 14px 40px #0003;backdrop-filter:blur(5px)}
+h2{color:var(--gold);font-size:1.65rem;margin:0 0 10px}.muted{color:#d7d1bf;line-height:1.55}.tree-wrap{text-align:center;position:relative;padding:8px 0 18px}
+.tree{font-size:clamp(130px,32vw,245px);line-height:1.2;filter:drop-shadow(0 12px 12px #0006);cursor:pointer;user-select:none}
+.star{font-size:38px;color:var(--gold);animation:twinkle 1.5s infinite alternate}@keyframes twinkle{to{opacity:.45;transform:scale(.9)}}
+.ornaments{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px auto}.orn{font-size:25px;cursor:pointer;background:#ffffff12;border:1px solid #ffffff2a;border-radius:50%;width:48px;height:48px}
+.lights{display:flex;justify-content:center;gap:9px;margin:8px}.light{width:10px;height:10px;border-radius:50%;background:#f5d57a;box-shadow:0 0 14px currentColor}.light:nth-child(2n){background:#ff6b72}.light:nth-child(3n){background:#7de3bd}
+button,select,input{font:inherit}button{border:0;border-radius:999px;padding:11px 17px;background:var(--gold);color:#243126;font-weight:bold;cursor:pointer;margin:5px;transition:transform .15s,filter .15s}button:hover{transform:translateY(-2px);filter:brightness(1.06)}button.secondary{background:#ffffff18;color:var(--cream);border:1px solid #ffffff55}
+.actions{text-align:center}.gift-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:16px}.gift{background:#ffffff10;border:1px solid #ffffff2a;border-radius:16px;padding:18px;text-align:center;cursor:pointer;min-height:112px}.gift .emoji{font-size:38px;display:block;margin-bottom:8px}.gift p{margin:0;color:#f7e9c9}
+#giftMessage{min-height:45px;margin-top:14px;text-align:center;color:var(--gold);font-size:1.15rem}
+.game-area{background:#06140f;border:1px solid #ffffff2b;border-radius:16px;padding:14px;text-align:center}.game-area canvas{width:100%;max-width:580px;height:230px;display:block;margin:12px auto;background:linear-gradient(#153d2c,#0b2018);border-radius:12px;touch-action:pan-y}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row label{color:var(--gold)}select,input{background:#10251d;color:white;border:1px solid #ffffff55;border-radius:10px;padding:10px}
+.bellboard{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.bell{width:48px;height:60px;border-radius:22px 22px 12px 12px;background:linear-gradient(#f9e3a8,#b88739);color:#39270b;font-size:22px}
+.personal{text-align:center;padding:30px 18px}.personal .heart{font-size:42px}.personal h2{font-size:2rem}.personal p{max-width:650px;margin:12px auto;line-height:1.8;font-size:1.12rem}
+footer{text-align:center;color:#d0c5ac;padding:15px;font-size:.9rem}
+.hidden{display:none!important}
+@media(max-width:560px){.panel{padding:17px}.row{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A little Christmas surprise</div>
+ <h1>Merry Christmas,<br><span id="recipientHeading">Love</span> ✨</h1>
+ <p id="intro">May your Christmas be filled with warmth, laughter, peace and all the little things that make you smile.</p>
+</header>
+<main>
+ <section class="panel tree-wrap">
+  <div class="star">✦</div>
+  <div class="tree" id="tree" aria-label="Christmas tree">🎄</div>
+  <div class="lights"><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i></div>
+  <h2>Let's decorate the Christmas tree</h2>
+  <p class="muted">Choose an ornament and tap the tree to add a little sparkle.</p>
+  <div class="ornaments" id="ornaments"><button class="orn" data-o="🔴">🔴</button><button class="orn" data-o="🟡">🟡</button><button class="orn" data-o="🔵">🔵</button><button class="orn" data-o="🎀">🎀</button><button class="orn" data-o="⭐">⭐</button></div>
+  <div id="decorations" class="ornaments"></div>
+  <div class="actions"><button id="autoDecorate">Hang one for me</button><button class="secondary" id="undo">Undo</button><button class="secondary" id="clear">Clear</button><button class="secondary" id="toggleLights">Lights</button><button class="secondary" id="carolBtn">Play a Christmas tune ♪</button></div>
+ </section>
+
+ <section class="panel">
+  <h2>Go on, open a little gift 🎁</h2><p class="muted">A few smiles, sweet thoughts and Christmas wishes, wrapped just for you.</p>
+  <div class="gift-grid" id="gifts">
+   <div class="gift" data-msg="May your days be as beautiful as your smile. ❤️"><span class="emoji">🎁</span><p>Open me</p></div>
+   <div class="gift" data-msg="I hope this season brings you endless reasons to smile. ✨"><span class="emoji">🎀</span><p>A little joy</p></div>
+   <div class="gift" data-msg="You deserve all the happiness this world can offer. 🥰"><span class="emoji">🌟</span><p>A warm wish</p></div>
+   <div class="gift" data-msg="If I could wrap one thing for you, it would be a hug that lasts all day. 🤗"><span class="emoji">💝</span><p>Something special</p></div>
+   <div class="gift" data-msg="May your heart stay light and your dreams keep getting closer. 🌹"><span class="emoji">🧸</span><p>Just because</p></div>
+   <div class="gift" data-msg="Here's a reminder that someone is thinking of you this Christmas. ❤️"><span class="emoji">🎄</span><p>One more</p></div>
+  </div><div id="giftMessage" aria-live="polite"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Santa dropped the presents 🎅</h2><p class="muted">Catch the falling presents. Presents score 1, stars score 5 and coal takes away 3. You have 30 seconds. Move the basket with your finger or mouse.</p>
+  <div class="game-area"><div>Score: <b id="score">0</b> &nbsp; Time: <b id="time">30</b>s &nbsp; Best: <b id="best">0</b></div><canvas id="game" width="580" height="230"></canvas><button id="startGame">Start game</button></div>
+ </section>
+
+ <section class="panel">
+  <h2>Ring out a Christmas tune 🔔</h2><p class="muted">Tap the bells and make your own little melody.</p>
+  <div class="row" style="justify-content:center"><label for="tune">Tune</label><select id="tune"><option value="1">A little Christmas melody</option><option value="2">Gentle festive notes</option></select><button class="secondary" id="hearTune">Hear it first</button><button class="secondary" id="resetBells">Start over</button></div>
+  <div class="bellboard" id="bells"></div><p class="muted" style="text-align:center" id="bellStatus">Your turn. Play a few notes!</p>
+ </section>
+
+ <section class="panel personal">
+  <div class="heart">❤️</div><h2 id="personalTitle">To Love, with love</h2>
+  <p id="personalMessage">Merry Christmas, Love. I hope your day is filled with peace, laughter and beautiful memories. You make life a little brighter, and I wanted to do something small to put a smile on your face. May this season bring you everything your heart is wishing for. ❤️</p>
+  <p>With love,<br><strong id="senderName">George Haizel</strong></p>
+ </section>
+ <section class="panel">
+  <h2>Share a Christmas card</h2><p class="muted">This page is already prepared as a greeting for Love Bonsu, from George Haizel.</p>
+  <div class="row"><button id="copyLink">Copy this Christmas link</button><span id="copyStatus" class="muted" aria-live="polite"></span></div>
+ </section>
+</main>
+<footer>However near or far, may your Christmas be full of love. ✨</footer>
+<script>
+const params = new URLSearchParams(location.hash.replace(/^#/,'').replaceAll('-',' '));
+const recipient = 'Love Bonsu', sender = 'George Haizel';
+document.getElementById('recipientHeading').textContent = recipient;
+document.getElementById('personalTitle').textContent = `To ${recipient}, with love`;
+document.getElementById('senderName').textContent = sender;
+document.title = `Merry Christmas, ${recipient} ❤️`;
+let selected='🔴', ornaments=[];
+document.querySelectorAll('.orn').forEach(b=>b.addEventListener('click',()=>selected=b.dataset.o));
+const decor=document.getElementById('decorations');
+function draw(){decor.innerHTML=ornaments.map(o=>`<span style="font-size:25px">${o}</span>`).join('')}
+document.getElementById('tree').addEventListener('click',()=>{ornaments.push(selected);draw()});
+document.getElementById('autoDecorate').onclick=()=>{ornaments.push(['🔴','🟡','🔵','🎀','⭐'][Math.floor(Math.random()*5)]);draw()};
+document.getElementById('undo').onclick=()=>{ornaments.pop();draw()};
+document.getElementById('clear').onclick=()=>{ornaments=[];draw()};
+document.getElementById('toggleLights').onclick=()=>document.querySelector('.lights').classList.toggle('hidden');
+document.getElementById('gifts').addEventListener('click',e=>{const g=e.target.closest('.gift');if(g){document.getElementById('giftMessage').textContent=g.dataset.msg;g.style.opacity='.65'}});
+let audioCtx;
+function note(freq,duration=.32){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.18,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}
+const notes=[523,587,659,784,659,587,523,392];let bellCount=0;
+const bells=document.getElementById('bells');
+notes.forEach((n,i)=>{const b=document.createElement('button');b.className='bell';b.textContent='🔔';b.onclick=()=>{note(n);bellCount++;document.getElementById('bellStatus').textContent=`Lovely! ${bellCount} bell${bellCount===1?'':'s'} played.`};bells.appendChild(b)});
+function playTune(){const seq=document.getElementById('tune').value==='1'?[0,2,4,2,0,3,5,7]:[4,3,2,1,0,1,2,4];seq.forEach((v,i)=>setTimeout(()=>note(notes[v],.28),i*330))}
+document.getElementById('hearTune').onclick=playTune;document.getElementById('carolBtn').onclick=playTune;document.getElementById('resetBells').onclick=()=>{bellCount=0;document.getElementById('bellStatus').textContent='Your turn. Play a few notes!'};
+
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');let items=[],basket=290,score=0,seconds=30,running=false,last=0,spawn=0,raf;
+let best=Number(localStorage.getItem('christmasBest')||0);document.getElementById('best').textContent=best;
+function drawGame(){ctx.clearRect(0,0,580,230);ctx.font='25px serif';items.forEach(it=>ctx.fillText(it.kind,it.x,it.y));ctx.fillText('🧺',basket-18,215)}
+function tick(t){if(!running)return;let dt=Math.min((t-last)/16,2);last=t;spawn+=dt;if(spawn>38){items.push({x:20+Math.random()*540,y:-10,kind:Math.random()<.13?'⭐':Math.random()<.14?'🪨':'🎁',speed:1.4+Math.random()*1.4});spawn=0}items.forEach(it=>it.y+=it.speed*dt);items=items.filter(it=>{if(it.y>185&&it.y<225&&Math.abs(it.x-basket)<35){score+=it.kind==='⭐'?5:it.kind==='🪨'?-3:1;document.getElementById('score').textContent=score;return false}return it.y<250});drawGame();raf=requestAnimationFrame(tick)}
+function moveBasket(e){const r=canvas.getBoundingClientRect();basket=Math.max(20,Math.min(560,(e.clientX-r.left)*580/r.width))}
+canvas.addEventListener('pointermove',e=>{if(running)moveBasket(e)});canvas.addEventListener('pointerdown',moveBasket);
+document.getElementById('startGame').onclick=()=>{cancelAnimationFrame(raf);items=[];score=0;seconds=30;running=true;last=performance.now();spawn=0;document.getElementById('score').textContent=0;document.getElementById('time').textContent=30;drawGame();tick(last);const timer=setInterval(()=>{if(!running){clearInterval(timer);return}seconds--;document.getElementById('time').textContent=seconds;if(seconds<=0){running=false;cancelAnimationFrame(raf);clearInterval(timer);if(score>best){best=score;localStorage.setItem('christmasBest',best);document.getElementById('best').textContent=best}document.getElementById('startGame').textContent='Play again'}},1000);document.getElementById('startGame').textContent='Restart game'};
+drawGame();
+document.getElementById('copyLink').onclick=async()=>{const clean=location.href.split('?')[0].split('&')[0];try{await navigator.clipboard.writeText(clean);document.getElementById('copyStatus').textContent='Link copied!'}catch{document.getElementById('copyStatus').textContent=clean}};
+</script>
+</body></html>
